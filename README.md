@@ -62,6 +62,17 @@ A single-file concept homepage for **paloneac.com**, the website of Palone Bros.
 - **Confirm before launch:** whether the Brooklyn list's Great Neck Road entry is Brooklyn or Long Island; whether Queens is a service area or just past jobs; a public email address; license numbers to show in the footer; whether the Manhattan entries with repeat addresses (e.g. five floors at 145 East 57th) should count as one project.
 - **Form:** demo submit handler. Wire it to the office inbox before launch.
 
+## Refinement pass — December 6, 2026 (size & spacing)
+
+- **Bug fix:** with reduced motion on, the page script stopped on load (the boot ran before the tab bar and drawing were defined), which left the directory empty and the tabs, menu and call sheet dead for those visitors. The boot now runs last; no console errors at any width, with or without reduced motion.
+- **Section rhythm:** section padding `clamp(64px,9vw,112px)` → `clamp(64px,8vw,96px)`, so content-to-content between sections is 192px on desktop instead of 224px.
+- **Hero:** the headline mask's negative margin was eating the eyebrow gap (2px on desktop); now 16px at every width.
+- **Proof band:** short values (98 years · Gen 4 · 390 · In-house · A+) so every figure stays on one line in five columns; tighter cells on phones.
+- **Story:** the Yellow Pages clipping column narrowed and vertically centered on desktop; on phones it's cropped to 4:3 around John J. Palone and the Eddie's sign.
+- **Phones:** the drawing's title block shows only the revision list, as a 2×2 grid; the duct shop copy comes before its photo; the directory header drops its secondary label; brands at 16px; FAQ rows 18px padding; hours condensed to Mon–Fri / Sat–Sun beside the address; footer links in two columns.
+- **Page height:** 1440px 8,692 → 8,341 · 390px 11,877 → 10,700 · 360px 12,213 → 11,078.
+- **Checks:** axe 0 violations at 1440 and 390 (before and after), no horizontal overflow at 1440/390/360, tab bar visible from hero to footer with correct scroll-spy, every block gap on the 8/12/16/24/32/48px scale.
+
 ## Files
 
 - `index.html` — the page (inline CSS/JS; Google Fonts only external dependency)

@@ -48,7 +48,7 @@
   --orange:#f26a22;--orange-ink:#b0420c;--orange-n:#ff9a5c;
   --paper:#f5f3ee;--paper-2:#ebe7dd;--card:#fffdf8;--ink:#14202f;--muted:#4b5765;--line:#cfc8b8;
   --font:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Source Serif 4",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-  --s1:8px;--s2:12px;--s3:16px;--s4:24px;--s5:32px;--s6:48px;--s7:64px;--sec:clamp(64px,9vw,112px);
+  --s1:8px;--s2:12px;--s3:16px;--s4:24px;--s5:32px;--s6:48px;--s7:64px;--sec:clamp(64px,8vw,96px);
   --lh-body:1.65;--lh-tight:1.06;--track-label:.12em;
   --radius:4px;--maxw:1200px;
   --spring:cubic-bezier(.22,1.28,.36,1);--ease:cubic-bezier(.2,.7,.2,1);
@@ -120,7 +120,7 @@ p{margin:0}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 70% at 78% 40%,rgba(28,179,232,.18),transparent 70%),radial-gradient(50% 60% at 0% 100%,rgba(6,20,45,.6),transparent 70%)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:var(--s6);align-items:center;padding:clamp(48px,7vw,96px) 0 clamp(56px,7vw,88px)}
 .hero-grid>*{min-width:0}
-.h1{font-size:clamp(40px,5vw,68px);line-height:1.02;letter-spacing:-.03em;font-weight:800;font-variation-settings:"wdth" 116;margin-top:var(--s3)}
+.h1{font-size:clamp(40px,5vw,68px);line-height:1.02;letter-spacing:-.03em;font-weight:800;font-variation-settings:"wdth" 116;margin-top:calc(var(--s3) + .2em)}
 .h1 em{color:var(--cyan-n)}
 .h1 .ln{display:block;overflow:hidden;padding:.2em .14em .12em;margin:-.2em -.14em -.12em}
 .h1 .ln>span{display:block}
@@ -189,7 +189,7 @@ html.ready .dwg .rev polygon,html.ready .dwg .rev text{opacity:1;transition:opac
 .proof ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr)}
 .proof li{padding:var(--s4) var(--s3);border-right:1px solid var(--line-n)}
 .proof li:last-child{border-right:0}
-.proof b{display:block;font-size:clamp(24px,2.6vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.05;font-variation-settings:"wdth" 120}
+.proof b{display:block;white-space:nowrap;font-size:clamp(26px,2.6vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.05;font-variation-settings:"wdth" 120}
 .proof li>span{display:block;margin-top:8px;font:400 13px/1.45 var(--mono);color:var(--muted-n)}
 
 /* photos */
@@ -247,7 +247,7 @@ html.ready .dwg .rev polygon,html.ready .dwg .rev text{opacity:1;transition:opac
 
 /* story */
 .story{background:var(--navy);color:var(--ink-n)}
-.story-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--s6);align-items:start}
+.story-grid{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(32px,5vw,64px);align-items:center}
 .story-grid>*{min-width:0}
 .clip{margin:0;background:#f6f1e3;padding:14px 14px 0;border-radius:3px;transform:rotate(-1.2deg);box-shadow:0 30px 60px rgba(0,0,0,.35)}
 .clip img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top}
@@ -271,7 +271,7 @@ html.ready .dwg .rev polygon,html.ready .dwg .rev text{opacity:1;transition:opac
 .counter div b{display:block;font-size:clamp(36px,4vw,52px);font-weight:800;line-height:1;letter-spacing:-.03em;font-variation-settings:"wdth" 120;font-variant-numeric:tabular-nums}
 .counter div span{display:block;margin-top:8px;font:400 13px/1.4 var(--mono);color:var(--muted)}
 .board{background:#15181c;border-radius:10px;padding:clamp(16px,2.4vw,28px);box-shadow:inset 0 0 0 6px #23272d,inset 0 0 0 7px #3a3f46,0 24px 48px rgba(20,32,47,.18);color:#f3f1ea}
-.board-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:600 13px/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#c9c6bd;padding-bottom:var(--s2);border-bottom:1px solid #353a41}
+.board-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:600 13px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#c9c6bd;padding-bottom:var(--s2);border-bottom:1px solid #353a41}
 .search{position:relative;margin:var(--s3) 0 var(--s2)}
 .search label{display:block;font:500 13px/1.4 var(--mono);color:#c9c6bd;margin-bottom:8px}
 .search input{width:100%;min-height:48px;border-radius:6px;border:1px solid #4a5059;background:#0e1013;color:#fff;padding:0 16px;font:500 16px/1 var(--mono);letter-spacing:.04em}
@@ -407,13 +407,11 @@ footer address{font-style:normal;line-height:1.6;margin-top:var(--s3)}
   .util .u-hide{display:none}
   .brand svg{width:190px}
   .site-h .wrap{min-height:66px}
-  .h1{line-height:1.0;font-size:clamp(36px,10.4vw,44px)}
+  .h1{line-height:1.0;font-size:clamp(36px,10.4vw,44px);margin-top:var(--s3)}
   .sec-head{margin-bottom:var(--s5)}
   .chips{flex-wrap:nowrap;overflow-x:auto;margin-left:calc(-1*var(--s3));margin-right:calc(-1*var(--s3));padding:0 var(--s3);scroll-snap-type:x mandatory;scroll-padding-inline:var(--s3);scrollbar-width:none}
   .chips li{scroll-snap-align:start;flex:none}
-  .tblock{grid-template-columns:1fr}
-  .tblock>div{border-right:0;border-bottom:1px solid var(--line-n)}
-  .tblock>div:last-child{border-bottom:0}
+  .tblock>div{border-right:0}
   .photos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--s3));padding:0 var(--s3);scroll-padding-inline:var(--s3);gap:var(--s2);scrollbar-width:none}
   .photos figure{flex:0 0 78%;aspect-ratio:4/5;scroll-snap-align:start}
   .facts{grid-template-columns:1fr 1fr;gap:var(--s3)}
@@ -422,11 +420,33 @@ footer address{font-style:normal;line-height:1.6;margin-top:var(--s3)}
   .revtable .row{grid-template-columns:44px 1fr}
   .revtable .row p{grid-column:1/-1;padding-top:0}
   .rows{height:340px;font-size:14px}
-  .visit{grid-template-columns:1fr}
+  .visit{grid-template-columns:1fr 1fr;gap:var(--s3)}
+  .hours li{padding:4px 6px;font-size:14px}
   .fgrid{grid-template-columns:1fr 1fr}
   .fgrid .half-m{grid-column:1/-1}
-  .f-grid{grid-template-columns:1fr}
   .tb-cta .lg{display:none}
+
+  .proof li{padding:var(--s3)}
+  .proof b{font-size:26px}
+  .proof li>span{font-size:13px;margin-top:4px}
+  .tblock{grid-template-columns:1fr}
+  .tblock>div:first-child{display:none}
+  .revs{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  .revs li{font-size:12px}
+  .sheet{padding:var(--s2)}
+  .shop-grid>div:last-child{order:-1}
+  .pattern{aspect-ratio:4/3}
+  .clip{max-width:none;transform:rotate(-.8deg);padding:10px 10px 0}
+  .clip img{aspect-ratio:4/3;object-position:center 12%}
+  .clip figcaption{padding:10px 2px 12px}
+  .brands ul{font-size:16px;gap:4px 16px}
+  .faq summary{padding:18px 0;font-size:17px}
+  .faq details p{padding-bottom:18px}
+  .faq-grid,.contact-grid,.block-grid,.story-grid,.shop-grid{gap:var(--s5)}
+  .f-grid{grid-template-columns:1fr 1fr;gap:var(--s4) var(--s3)}
+  .f-grid>.f-c{grid-column:1/-1}
+  footer{padding:var(--s6) 0 calc(var(--s4) + 96px)}
+  .f-base{margin-top:var(--s5)}
   .pattern svg{width:56%}
 }
 @media (prefers-reduced-motion:reduce){
@@ -547,10 +567,10 @@ footer address{font-style:normal;line-height:1.6;margin-top:var(--s3)}
 <section class="proof" aria-label="At a glance">
   <div class="wrap">
     <ul>
-      <li><b><span data-years>98</span> years</b><span>Founded in 1928 as Eddie's Refrigeration</span></li>
-      <li><b>4 generations</b><span>Family-owned and operated in Brooklyn</span></li>
-      <li><b>390 projects</b><span>Listed across Brooklyn, Manhattan &amp; Queens</span></li>
-      <li><b>In-house</b><span>Rectangular duct fabricated in our own shop</span></li>
+      <li><b><span data-years>98</span> years</b><span>Since 1928, founded as Eddie's Refrigeration</span></li>
+      <li><b>Gen 4</b><span>Four generations, family-owned in Brooklyn</span></li>
+      <li><b>390</b><span>Listed projects in Brooklyn, Manhattan &amp; Queens</span></li>
+      <li><b>In-house</b><span>Rectangular duct made in our own shop</span></li>
       <li><b>A+</b><span>BBB Accredited Business</span></li>
     </ul>
   </div>
@@ -723,7 +743,7 @@ footer address{font-style:normal;line-height:1.6;margin-top:var(--s3)}
         </div>
       </div>
       <div class="board" role="region" aria-labelledby="boardH">
-        <div class="board-top"><h3 id="boardH" style="font:inherit;letter-spacing:inherit">Directory</h3><span aria-hidden="true">Palone Bros. · Est. 1928</span></div>
+        <div class="board-top"><h3 id="boardH" style="font:inherit;letter-spacing:inherit">Directory</h3><span class="e-hide" aria-hidden="true">Palone Bros. · Est. 1928</span></div>
         <div class="search">
           <label for="q">Find your street</label>
           <input id="q" type="search" autocomplete="off" placeholder="e.g. Carroll, Park Ave, 2nd St" aria-describedby="boardNote">
@@ -781,9 +801,9 @@ footer address{font-style:normal;line-height:1.6;margin-top:var(--s3)}
           <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=10024+Avenue+D+Brooklyn+NY+11236">Open in Maps <span aria-hidden="true">→</span></a>
         </div>
         <div>
-          <h3>Office hours</h3>
+          <h3>Hours</h3>
           <ul class="hours" id="hours">
-            <li data-d="1"><span>Monday</span><span>7–4</span></li><li data-d="2"><span>Tuesday</span><span>7–4</span></li><li data-d="3"><span>Wednesday</span><span>7–4</span></li><li data-d="4"><span>Thursday</span><span>7–4</span></li><li data-d="5"><span>Friday</span><span>7–4</span></li><li data-d="6"><span>Sat–Sun</span><span>Closed</span></li>
+            <li data-d="wk"><span>Mon–Fri</span><span>7:00–4:00</span></li><li data-d="we"><span>Sat–Sun</span><span>Closed</span></li>
           </ul>
         </div>
       </div>
@@ -851,11 +871,6 @@ footer address{font-style:normal;line-height:1.6;margin-top:var(--s3)}
   var readied = false;
   function ready(){ if(readied) return; readied = true; root.classList.add('ready'); startDrawing(); setTimeout(function(){ tabbar.classList.add('in') }, reduce ? 0 : 900); }
   var tabbar = document.getElementById('tabbar');
-  if(reduce){ ready(); } else {
-    Promise.all([new Promise(function(r){ if(document.readyState==='complete') r(); else addEventListener('load', r) }), document.fonts ? document.fonts.ready : Promise.resolve()])
-      .then(function(){ setTimeout(ready, 250) });
-    setTimeout(ready, 4000);
-  }
 
   /* hero drawing */
   var dwg = document.getElementById('dwg'), status = document.getElementById('status');
@@ -975,7 +990,7 @@ footer address{font-style:normal;line-height:1.6;margin-top:var(--s3)}
   /* hours: today in New York */
   try {
     var wd = new Intl.DateTimeFormat('en-US',{weekday:'short', timeZone:'America/New_York'}).format(now);
-    var map = {Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6,Sun:6};
+    var map = {Mon:'wk',Tue:'wk',Wed:'wk',Thu:'wk',Fri:'wk',Sat:'we',Sun:'we'};
     var li = document.querySelector('#hours [data-d="'+map[wd]+'"]'); if(li){ li.classList.add('today'); li.setAttribute('aria-current','date'); }
   } catch(e){}
 
@@ -989,6 +1004,11 @@ footer address{font-style:normal;line-height:1.6;margin-top:var(--s3)}
   });
 
   onScroll();
+  if(reduce){ ready(); } else {
+    Promise.all([new Promise(function(r){ if(document.readyState==='complete') r(); else addEventListener('load', r) }), document.fonts ? document.fonts.ready : Promise.resolve()])
+      .then(function(){ setTimeout(ready, 250) });
+    setTimeout(ready, 4000);
+  }
 })();
 </script>
 </body>
